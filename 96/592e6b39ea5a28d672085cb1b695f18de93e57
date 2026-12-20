@@ -1,0 +1,16 @@
+.bob/rules-code/ibmi-cobol.md
+  h_00d79582c3c048 1-51
+CLAUDE.md
+  h_00d79582c3c048 1-43
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "96592e6b39ea5a28d672085cb1b695f18de93e57",
+  "prompts": {},
+  "humans": {
+    "h_00d79582c3c048": {
+      "author": "Jack Woehr <jwoehr@softwoehr.com>"
+    }
+  }
+}
