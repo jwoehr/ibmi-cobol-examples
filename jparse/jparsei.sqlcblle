@@ -97,6 +97,10 @@
            END-EXEC.
 
            EXEC SQL
+                WHENEVER SQLERROR GOTO SQL-ERROR
+           END-EXEC.
+
+           EXEC SQL
                 OPEN JSON_CUR
            END-EXEC.
 
@@ -153,5 +157,12 @@
       * Call QCMDEXC to execute the DLYJOB CL command
            CALL 'QCMDEXC' USING WS-COMMAND
                                 WS-CMD-LEN
-           Goback.
+           GOBACK.
+
+       SQL-ERROR.
+           DISPLAY 'SQL error encountered.'
+           DISPLAY 'SQLCODE: ' SQLCODE
+           DISPLAY 'SQLSTATE: ' SQLSTATE
+           STOP RUN.
+
        End program JPARSEI.

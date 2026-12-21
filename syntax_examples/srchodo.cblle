@@ -1,4 +1,6 @@
        IDENTIFICATION DIVISION.
+      * Copyright (C) 2026 Jack Woehr jwoehr@softwoehr.com
+      * SPDX-License-Identifier: Apache-2.0
        PROGRAM-ID. SRCHODO.
 
        DATA DIVISION.
