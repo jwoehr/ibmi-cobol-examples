@@ -1,0 +1,37 @@
+       IDENTIFICATION DIVISION.
+      * Copyright (C) 2026 Jack Woehr jwoehr@softwoehr.com
+      * SPDX-License-Identifier: Apache-2.0
+       PROGRAM-ID. SRCHALL.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  WS-TARGET-CODE      PIC X(4) VALUE '0030'.
+
+       01  WS-TABLE.
+           05  WS-ITEM         OCCURS 5 TIMES
+                               ASCENDING KEY IS ITM-CODE
+                               INDEXED BY ITM-IDX.
+               10  ITM-CODE    PIC X(4).
+               10  ITM-DESC    PIC X(12).
+
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           PERFORM LOAD-TABLE.
+
+           *> Binary search requires sorted ASCENDING KEY data;
+           *> do not reset ITM-IDX before SEARCH ALL.
+           SEARCH ALL WS-ITEM
+               AT END
+                   DISPLAY 'SEARCH ALL MISS'
+               WHEN ITM-CODE (ITM-IDX) = WS-TARGET-CODE
+                   DISPLAY 'SEARCH ALL HIT: ' ITM-DESC (ITM-IDX)
+           END-SEARCH.
+
+           STOP RUN.
+
+       LOAD-TABLE.
+           MOVE '0010ALPHA       ' TO WS-ITEM (1).
+           MOVE '0020BETA        ' TO WS-ITEM (2).
+           MOVE '0030GAMMA       ' TO WS-ITEM (3).
+           MOVE '0040DELTA       ' TO WS-ITEM (4).
+           MOVE '0050EPSILON     ' TO WS-ITEM (5).

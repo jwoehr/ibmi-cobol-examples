@@ -1,0 +1,43 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. SRCHODO.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       01  WS-ROW-COUNT        PIC 9(3) VALUE 0.
+       01  WS-REQ-REGION       PIC X(4) VALUE 'WEST'.
+       01  WS-REQ-TIER         PIC 9(2) VALUE 2.
+
+       01  WS-RATES-TABLE.
+           05  WS-RATE-ROW     OCCURS 1 TO 100 TIMES
+                               DEPENDING ON WS-ROW-COUNT
+                               ASCENDING KEY IS RT-REGION RT-TIER
+                               INDEXED BY RT-IDX.
+               10  RT-REGION   PIC X(4).
+               10  RT-TIER     PIC 9(2).
+               10  RT-AMOUNT   PIC 9(5)V99.
+
+       PROCEDURE DIVISION.
+       MAIN-PARA.
+           PERFORM LOAD-RATES.
+
+           IF WS-ROW-COUNT = 0
+               DISPLAY 'EMPTY TABLE'
+               STOP RUN
+           END-IF.
+
+           *> SEARCH ALL bounds its binary split to 1..WS-ROW-COUNT.
+           SEARCH ALL WS-RATE-ROW
+               AT END
+                   DISPLAY 'NO MATCH'
+               WHEN RT-REGION (RT-IDX) = WS-REQ-REGION
+                AND RT-TIER   (RT-IDX) = WS-REQ-TIER
+                   DISPLAY 'RATE: ' RT-AMOUNT (RT-IDX)
+           END-SEARCH.
+
+           STOP RUN.
+
+       LOAD-RATES.
+           MOVE 3 TO WS-ROW-COUNT.
+           MOVE 'EAST010010000' TO WS-RATE-ROW (1).
+           MOVE 'WEST010025000' TO WS-RATE-ROW (2).
+           MOVE 'WEST020040000' TO WS-RATE-ROW (3).

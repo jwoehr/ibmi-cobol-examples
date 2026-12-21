@@ -1,6 +1,6 @@
 # IBM i ILE COBOL with Embedded SQL
 
-Rules and gotchas for `.sqlcblle` programs on IBM i V7R5M0 220415.
+Rules and gotchas for `.cbl`, `.cblle`, and `.sqlcblle` programs on IBM i V7R5M0 220415.
 
 ## JSON_TABLE — working syntax on this system
 
