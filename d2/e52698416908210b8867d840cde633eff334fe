@@ -1,0 +1,21 @@
+syntax_examples/srchodo.cblle
+  h_00d79582c3c048 1-43
+syntax_examples/srchall.cblle
+  h_00d79582c3c048 1,4-37
+  h_00d79582c3c048 2-3
+.bob/rules/ibmi-cobol.md
+  h_00d79582c3c048 3
+syntax_examples/tblcmp.cblle
+  h_00d79582c3c048 1-57
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d2e52698416908210b8867d840cde633eff334fe",
+  "prompts": {},
+  "humans": {
+    "h_00d79582c3c048": {
+      "author": "Jack Woehr <jwoehr@softwoehr.com>"
+    }
+  }
+}
