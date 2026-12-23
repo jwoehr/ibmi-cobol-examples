@@ -68,24 +68,24 @@
       * Scrolling state
       * WS-NEW-TOP is SIGNED so subtraction below zero works correctly
       *--------------------------------------------------------------
-       77  WS-TOP-LINE            PIC 9(3)  COMP-4 VALUE 1.
-       77  WS-TOTAL-LINES         PIC 9(3)  COMP-4 VALUE 0.
-       77  WS-PAGE-SIZE           PIC 9(3)  COMP-4 VALUE 18.
-       77  WS-TOTAL-PAGES         PIC 9(3)  COMP-4 VALUE 0.
-       77  WS-CUR-PAGE            PIC 9(3)  COMP-4 VALUE 0.
-       77  WS-IDX                 PIC 9(3)  COMP-4 VALUE 1.
-       77  WS-LINE-IDX            PIC 9(3)  COMP-4 VALUE 1.
-       77  WS-NEW-TOP             PIC S9(3) COMP-4 VALUE 1.
-       77  WS-PAGE-NUM-EDIT       PIC ZZ9.
-       77  WS-TOTAL-EDIT          PIC ZZ9.
+       01  WS-TOP-LINE            PIC 9(3)  COMP-4 VALUE 1.
+       01  WS-TOTAL-LINES         PIC 9(3)  COMP-4 VALUE 0.
+       01  WS-PAGE-SIZE           PIC 9(3)  COMP-4 VALUE 18.
+       01  WS-TOTAL-PAGES         PIC 9(3)  COMP-4 VALUE 0.
+       01  WS-CUR-PAGE            PIC 9(3)  COMP-4 VALUE 0.
+       01  WS-IDX                 PIC 9(3)  COMP-4 VALUE 1.
+       01  WS-LINE-IDX            PIC 9(3)  COMP-4 VALUE 1.
+       01  WS-NEW-TOP             PIC S9(3) COMP-4 VALUE 1.
+       01  WS-PAGE-NUM-EDIT       PIC ZZ9.
+       01  WS-TOTAL-EDIT          PIC ZZ9.
 
       *--------------------------------------------------------------
       * Topic cycling state
       * WS-TOPIC-IDX: 1 = COBOL PICTURE Clauses, 2 = COBOL Verbs
       * WS-TOPIC-MAX: total number of available topics
       *--------------------------------------------------------------
-       77  WS-TOPIC-IDX           PIC 9  COMP-4 VALUE 1.
-       77  WS-TOPIC-MAX           PIC 9  COMP-4 VALUE 2.
+       01  WS-TOPIC-IDX           PIC 9  COMP-4 VALUE 1.
+       01  WS-TOPIC-MAX           PIC 9  COMP-4 VALUE 2.
 
       *--------------------------------------------------------------
       * Screen output work fields
@@ -96,7 +96,7 @@
            05  WS-TOTPAGES        PIC X(3).
            05  WS-MSGFLD          PIC X(25).
            05  WS-LINE            PIC X(77)
-               OCCURS 18 TIMES.
+               OCCURS 18 TIMES INDEXED BY WS-LINE-INDEX.
 
       *--------------------------------------------------------------
       * Topic group item - interface contract with COBINFOSRV.
@@ -106,7 +106,7 @@
        01  WS-TOPIC.
            05  WS-TOPIC-COUNT     PIC 9(3)  COMP-4.
            05  WS-ENTRY           PIC X(77)
-               OCCURS 120 TIMES.
+               OCCURS 120 TIMES INDEXED BY WS-ENTRY-INDEX.
 
        PROCEDURE DIVISION.
        MAIN-SECTION SECTION.
@@ -161,6 +161,8 @@
       *--------------------------------------------------------------
        PAGE-DOWN.
            COMPUTE WS-NEW-TOP = WS-TOP-LINE + WS-PAGE-SIZE
+               ON SIZE ERROR CONTINUE
+           END-COMPUTE
            IF WS-NEW-TOP <= WS-TOTAL-LINES
                MOVE SPACES         TO WS-MSGFLD
                MOVE WS-NEW-TOP     TO WS-TOP-LINE
@@ -178,6 +180,8 @@
            ELSE
                MOVE SPACES TO WS-MSGFLD
                COMPUTE WS-NEW-TOP = WS-TOP-LINE - WS-PAGE-SIZE
+                   ON SIZE ERROR CONTINUE
+               END-COMPUTE
                IF WS-NEW-TOP >= 1
                    MOVE WS-NEW-TOP TO WS-TOP-LINE
                ELSE
@@ -190,6 +194,8 @@
       *--------------------------------------------------------------
        NEXT-TOPIC.
            ADD 1 TO WS-TOPIC-IDX
+               ON SIZE ERROR CONTINUE
+           END-ADD
            IF WS-TOPIC-IDX > WS-TOPIC-MAX
                MOVE 1 TO WS-TOPIC-IDX
            END-IF
@@ -206,12 +212,24 @@
            EVALUATE WS-TOPIC-IDX
                WHEN 1
                    CALL 'COBINFOSRV' USING BY REFERENCE WS-TOPIC
+                       ON EXCEPTION
+                           MOVE 0 TO WS-TOPIC-COUNT
+                           MOVE 'Call COBINFOSRV failed' TO WS-MSGFLD
+                   END-CALL
                    MOVE 'COBOL PICTURE Clauses'  TO WS-HDRTOPIC
                WHEN 2
                    CALL 'COBVERBS'   USING BY REFERENCE WS-TOPIC
+                       ON EXCEPTION
+                           MOVE 0 TO WS-TOPIC-COUNT
+                           MOVE 'Call COBVERBS failed' TO WS-MSGFLD
+                   END-CALL
                    MOVE 'COBOL Verbs'             TO WS-HDRTOPIC
                WHEN OTHER
                    CALL 'COBINFOSRV' USING BY REFERENCE WS-TOPIC
+                       ON EXCEPTION
+                           MOVE 0 TO WS-TOPIC-COUNT
+                           MOVE 'Call COBINFOSRV failed' TO WS-MSGFLD
+                   END-CALL
                    MOVE 'COBOL PICTURE Clauses'  TO WS-HDRTOPIC
            END-EVALUATE
            MOVE WS-TOPIC-COUNT TO WS-TOTAL-LINES.
@@ -221,7 +239,9 @@
       *--------------------------------------------------------------
        CALC-PAGES.
            COMPUTE WS-TOTAL-PAGES =
-               (WS-TOTAL-LINES + WS-PAGE-SIZE - 1) / WS-PAGE-SIZE.
+               (WS-TOTAL-LINES + WS-PAGE-SIZE - 1) / WS-PAGE-SIZE
+               ON SIZE ERROR CONTINUE
+           END-COMPUTE.
 
       *--------------------------------------------------------------
       * Fill the 18 screen lines from the table at WS-TOP-LINE.
@@ -230,6 +250,8 @@
        FILL-SCREEN.
            COMPUTE WS-CUR-PAGE =
                (WS-TOP-LINE + WS-PAGE-SIZE - 1) / WS-PAGE-SIZE
+               ON SIZE ERROR CONTINUE
+           END-COMPUTE
 
            MOVE WS-CUR-PAGE    TO WS-PAGE-NUM-EDIT
            MOVE WS-TOTAL-PAGES TO WS-TOTAL-EDIT
@@ -239,6 +261,8 @@
            PERFORM VARYING WS-LINE-IDX FROM 1 BY 1
                    UNTIL WS-LINE-IDX > WS-PAGE-SIZE
                COMPUTE WS-IDX = WS-TOP-LINE + WS-LINE-IDX - 1
+                   ON SIZE ERROR CONTINUE
+               END-COMPUTE
                IF WS-IDX <= WS-TOTAL-LINES
                    MOVE WS-ENTRY(WS-IDX) TO WS-LINE(WS-LINE-IDX)
                ELSE
