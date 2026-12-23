@@ -1,0 +1,14 @@
+cobolinfo/src/cobolinfo.cblle
+  h_00d79582c3c048 71-80,87-88,99,109,164-165,183-184,197-198,215-218,222-225,229-232,242-244,253-254,264-265
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "13a68f1d2190040ebe3b887e515e0d4f622ff108",
+  "prompts": {},
+  "humans": {
+    "h_00d79582c3c048": {
+      "author": "Jack Woehr <jwoehr@softwoehr.com>"
+    }
+  }
+}
