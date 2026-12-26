@@ -1,0 +1,15 @@
+jparse/Makefile
+  h_00d79582c3c048 3
+  h_00d79582c3c048 1-2,4-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b13b4b9af14e8a7a94b5f028fee63f01ef57364b",
+  "prompts": {},
+  "humans": {
+    "h_00d79582c3c048": {
+      "author": "Jack Woehr <jwoehr@softwoehr.com>"
+    }
+  }
+}
