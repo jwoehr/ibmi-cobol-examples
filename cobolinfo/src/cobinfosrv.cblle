@@ -54,7 +54,8 @@
        01  WS-TOPIC.
            05  WS-TOPIC-COUNT     PIC 9(3)  COMP-4.
            05  WS-ENTRY           PIC X(77)
-               OCCURS 120 TIMES.
+               OCCURS 120 TIMES
+               INDEXED BY WS-ENTRY-INDEX.
 
        PROCEDURE DIVISION USING BY REFERENCE WS-TOPIC.
        MAIN-PARA.
@@ -341,7 +342,8 @@
        01  WS-TOPIC.
            05  WS-TOPIC-COUNT     PIC 9(3)  COMP-4.
            05  WS-ENTRY           PIC X(77)
-               OCCURS 120 TIMES.
+               OCCURS 120 TIMES
+               INDEXED BY WS-ENTRY-INDEX.
 
        PROCEDURE DIVISION USING BY REFERENCE WS-TOPIC.
        MAIN-PARA.
