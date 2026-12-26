@@ -5,7 +5,7 @@
 
        DATA DIVISION.
        WORKING-STORAGE SECTION.
-       01  WS-SUB              PIC 9(2) VALUE 0.
+       01  WS-SUB              PIC 9(2) USAGE COMP-4 VALUE 0.
        01  WS-TARGET-CODE      PIC X(4) VALUE '0030'.
        01  WS-FOUND-FLAG       PIC X VALUE 'N'.
 

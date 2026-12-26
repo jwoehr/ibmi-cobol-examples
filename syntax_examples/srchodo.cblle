@@ -5,9 +5,9 @@
 
        DATA DIVISION.
        WORKING-STORAGE SECTION.
-       01  WS-ROW-COUNT        PIC 9(3) VALUE 0.
+       01  WS-ROW-COUNT        PIC 9(3) USAGE COMP-4 VALUE 0.
        01  WS-REQ-REGION       PIC X(4) VALUE 'WEST'.
-       01  WS-REQ-TIER         PIC 9(2) VALUE 2.
+       01  WS-REQ-TIER         PIC 9(2) USAGE COMP-4 VALUE 2.
 
        01  WS-RATES-TABLE.
            05  WS-RATE-ROW     OCCURS 1 TO 100 TIMES
@@ -15,8 +15,8 @@
                                ASCENDING KEY IS RT-REGION RT-TIER
                                INDEXED BY RT-IDX.
                10  RT-REGION   PIC X(4).
-               10  RT-TIER     PIC 9(2).
-               10  RT-AMOUNT   PIC 9(5)V99.
+               10  RT-TIER     PIC 9(2) USAGE DISPLAY.
+               10  RT-AMOUNT   PIC 9(5)V99 USAGE DISPLAY.
 
        PROCEDURE DIVISION.
        MAIN-PARA.
