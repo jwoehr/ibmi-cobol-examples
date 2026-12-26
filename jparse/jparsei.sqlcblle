@@ -50,11 +50,11 @@
 
        01  CLIENT-DATA.
           03 CLIENT.
-             05 CLIENTID      PIC 9(9).
+              05 CLIENTID      PIC 9(9) COMP-3.
              05 CLIENTNAME    PIC X(50).
-          03 TRANSACTIONS OCCURS 2 TIMES.
+          03 TRANSACTIONS OCCURS 2 TIMES INDEXED BY TRAN-INDEX.
              05 TRANDATE      PIC X(10).
-             05 TRANAMOUNT    PIC 9(5).
+             05 TRANAMOUNT    PIC 9(5) COMP-3.
 
        01 TRAN-IDX            PIC 9(4) COMP VALUE 1.
 
@@ -101,6 +101,10 @@
            END-EXEC.
 
            EXEC SQL
+                WHENEVER NOT FOUND CONTINUE
+           END-EXEC.
+
+           EXEC SQL
                 OPEN JSON_CUR
            END-EXEC.
 
@@ -127,6 +131,8 @@
                  MOVE SQL-TRANDATE TO TRANDATE(TRAN-IDX)
                  MOVE SQL-TRANAMOUNT TO TRANAMOUNT(TRAN-IDX)
                  ADD 1 TO TRAN-IDX
+                     ON SIZE ERROR CONTINUE
+                 END-ADD
               END-IF
            END-PERFORM.
 
@@ -157,6 +163,9 @@
       * Call QCMDEXC to execute the DLYJOB CL command
            CALL 'QCMDEXC' USING WS-COMMAND
                                 WS-CMD-LEN
+               ON EXCEPTION
+                   DISPLAY 'CALL QCMDEXC FAILED'
+           END-CALL
            GOBACK.
 
        SQL-ERROR.
