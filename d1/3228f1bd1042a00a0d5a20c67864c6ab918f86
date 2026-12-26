@@ -1,0 +1,14 @@
+jparse/jparsei.sqlcblle
+  h_00d79582c3c048 53,55,57,103-106,134-135,166-168
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d13228f1bd1042a00a0d5a20c67864c6ab918f86",
+  "prompts": {},
+  "humans": {
+    "h_00d79582c3c048": {
+      "author": "Jack Woehr <jwoehr@softwoehr.com>"
+    }
+  }
+}
