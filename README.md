@@ -39,6 +39,12 @@ These are two COBOL examples which parse JSON, starting with using
 on z/OS COBOL followed by IBM i COBOL using IBM i Db2 SQL's
 [JSON_TABLE](https://www.ibm.com/docs/en/i/7.5?topic=functions-json-table).
 
+### [syntax_examples](syntax_examples)
+
+This directory contains simple, standalone ILE COBOL syntax examples
+demonstrating various techniques such as table searching and comparisons (using
+`SEARCH`, `SEARCH ALL`, etc.).
+
 ## Usage
 
 - Deploy this project as a workspace to the IFS of your IBM i.
