@@ -1,0 +1,16 @@
+syntax_examples/srchodo.cblle
+  h_00d79582c3c048 8,10,18-19
+syntax_examples/tblcmp.cblle
+  h_00d79582c3c048 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2e1edd61384e5b6e70622686d5b131e14326ab79",
+  "prompts": {},
+  "humans": {
+    "h_00d79582c3c048": {
+      "author": "Jack Woehr <jwoehr@softwoehr.com>"
+    }
+  }
+}
