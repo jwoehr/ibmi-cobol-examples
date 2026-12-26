@@ -1,0 +1,14 @@
+cobolinfo/src/cobinfosrv.cblle
+  h_00d79582c3c048 57-58,345-346
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "11a50f0cd4d3e06a91d1239ed533658771357527",
+  "prompts": {},
+  "humans": {
+    "h_00d79582c3c048": {
+      "author": "Jack Woehr <jwoehr@softwoehr.com>"
+    }
+  }
+}
