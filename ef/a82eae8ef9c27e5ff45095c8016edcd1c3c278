@@ -1,0 +1,16 @@
+syntax_examples/Makefile
+  h_00d79582c3c048 1-22
+README.md
+  h_00d79582c3c048 42-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "efa82eae8ef9c27e5ff45095c8016edcd1c3c278",
+  "prompts": {},
+  "humans": {
+    "h_00d79582c3c048": {
+      "author": "Jack Woehr <jwoehr@softwoehr.com>"
+    }
+  }
+}
