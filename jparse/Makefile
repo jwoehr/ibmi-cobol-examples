@@ -1,5 +1,12 @@
-OBJLIB ?= MYLIB
-SRCDIR ?= /home/MYUSER/builds/ibmi-cobol-examples/jparse
+ifndef OBJLIB
+$(error OBJLIB is not set. Usage: make OBJLIB=<library> SRCDIR=<directory>)
+endif
+
+ifndef SRCDIR
+$(error SRCDIR is not set. Usage: make OBJLIB=<library> SRCDIR=<directory>)
+endif
+
+SHELL := /QOpenSys/pkgs/bin/bash
 
 .PHONY: all jparsei
 
